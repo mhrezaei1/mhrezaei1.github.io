@@ -29,7 +29,7 @@
   function begin() {
     if (started) return;
     started = true;
-    input.placeholder = "";        // the invitation has been accepted
+    showHint(false);               // the invitation has been accepted
 
     // Not reset by `clear`: this counts visitors who engaged, not conversations.
     if (!tracked) {
@@ -38,10 +38,13 @@
     }
   }
 
-  // the long hint overflows a phone and gets cut mid-word ("running loc…")
-  var HINT = matchMedia("(max-width: 40rem)").matches
-    ? "ask me something"
-    : "ask me something \u2014 this is eliza (1966), running locally";
+  // The hint sits over the input (see .field in site.css); it goes away
+  // while you type and once the conversation starts.
+  var hint = document.getElementById("hint");
+  function showHint(on) { hint.classList.toggle("off", !on); }
+  input.addEventListener("input", function () {
+    showHint(!started && !input.value);
+  });
 
   var commands = {
     help: function () {
@@ -56,12 +59,11 @@
       turns = 0;
       page.style.opacity = "";
       page.style.transform = "";
-      input.placeholder = HINT;
+      showHint(!input.value);
     },
     exit: function () { commands.clear(); }
   };
 
-  input.placeholder = HINT;      // markup ships empty; the hint depends on width
   EGGS.init({ line: line, page: page });
 
   input.addEventListener("keydown", function (e) {
