@@ -66,8 +66,13 @@
   <div id="log" aria-live="polite"></div>
   <div class="prompt">
     <span>&gt;</span>
-    <input id="in" autocomplete="off" autocapitalize="off" spellcheck="false"
-           placeholder=""/>
+    <div class="field">
+      <input id="in" autocomplete="off" autocapitalize="off" spellcheck="false"
+             aria-label="ask me something"/>
+      <div id="hint">ask me something &mdash; this is <a
+        href="https://en.wikipedia.org/wiki/ELIZA" target="_blank"
+        rel="noopener">eliza</a> (1966), running locally</div>
+    </div>
   </div>
 </div>
 

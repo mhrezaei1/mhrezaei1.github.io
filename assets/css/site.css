@@ -201,7 +201,18 @@
     padding: 0;
     caret-color: var(--text);
   }
-  #in::placeholder { color: var(--text); opacity: 0.38; }
+  /* The hint is a real element rather than a placeholder, so it can wrap
+     on a phone instead of being cut off, and can carry a link. Input and
+     hint share one grid cell; the cell grows to fit a wrapped hint. */
+  .field { flex: 1 1 auto; display: grid; min-width: 0; }
+  .field > * { grid-area: 1 / 1; }
+  #in { align-self: start; }   /* stay one line high beside a wrapped hint */
+  #hint {
+    opacity: 0.38;
+    pointer-events: none;     /* taps on the text fall through to the input */
+  }
+  #hint a { pointer-events: auto; text-underline-offset: 0.17em; }
+  #hint.off { display: none; }
 
   /* ---- Easter egg: online rubrics elicitation ------------------------ */
   #onrub {
@@ -305,7 +316,7 @@
   @media (max-width: 40rem) {
     /* Safari zooms in on focus if the field is under 16px. The log stays at
        its own size; only the field the keyboard targets is bumped. */
-    #in { font-size: 16px; }
+    #in, #hint { font-size: 16px; }
 
     html { height: auto; }
     body.home { height: auto; display: block; overflow: auto; }
