@@ -46,6 +46,24 @@
   // that is actually on it.
   var rules = [
     // ---- specific work ------------------------------------------------
+    { rank: 16, re: /\b(tinker ?bench\w*|harbor|pareto\w*|artificial analysis)\b/, out: [
+      "TinkerBench, released by Thinking Machines Lab in December 2026. It measures how well an AI agent can fine-tune a model for a custom task, end to end, on Tinker. I worked on it.",
+      "Each task gives the agent a use case, raw data, and 250 dollars of Tinker credits. It picks an open-weight model, builds its own training data and eval, trains, and submits a checkpoint, which is graded on a hidden test set for performance and cost.",
+      "The score is Pareto lift: how far the fine-tuned model pushes past the performance and cost of the models it started from. There is no internet during a run, so agents tested months apart are on equal footing.",
+      "The best agents improve a model on its task by about 30%, and the result runs at about 1% of a frontier model's inference cost. Ten of the twenty tasks are public, on Harbor Hub and Hugging Face."
+    ]},
+    { rank: 15, re: /\b(tinker|tinker cookbook)\b/, out: [
+      "Tinker is Thinking Machines Lab's API for fine-tuning open-weight models. You control the algorithm and the data; it handles the distributed training.",
+      "TinkerBench, which I worked on, hands Tinker to an AI agent and measures how well it fine-tunes a model on its own."
+    ]},
+    { rank: 14, re: /\b(inkling\w*)\b/, out: [
+      "Inkling is Thinking Machines Lab's family of open-weights models. The first one came out in July 2026, trained from scratch, with the full weights released.",
+      "Inkling is meant to be a good base to make your own, and you can fine-tune it on Tinker. Ask about TinkerBench for what happens when an agent does the fine-tuning."
+    ]},
+    { rank: 13, re: /\b(fine.?tun\w*|finetun\w*)\b/, out: [
+      "Fine-tuning used to need an ML engineer. TinkerBench asks how well an AI agent can do it instead, on Tinker.",
+      "Tinker is Thinking Machines Lab's API for fine-tuning open-weight models. Ask about TinkerBench for the agents that use it."
+    ]},
     { rank: 15, re: /\b(rgsd|self.?distill\w*|verifier.?free|without a verifier)\b/, rgsd: true, out: [
       "Rubric-Guided Self-Distillation. The base policy conditioned on the rubric is the teacher; the same weights unconditioned are the student. The teacher distribution is distilled token by token.",
       "An ablation I like: raw rubrics worked better as the teacher signal than self-generated reference answers."
@@ -60,8 +78,8 @@
       "It scores the model at every node of that tree, then picks the weak ones at whatever level the failure is clearest, and generates fine-tuning data aimed there. Diagnosis before data.",
       "Four open models, finance and legal, checked against thirteen held-out benchmarks."
     ]},
-    { rank: 15, re: /\b(pow3r|policy.?aware|rebalanc\w*|rubric weight\w*|reweight\w*)\b/, out: [
-      "POW3R. Human importance and training utility are not the same thing: a criterion can matter enormously for evaluation and teach the policy nothing, because it is already saturated or still out of reach.",
+    { rank: 15, re: /\b(pow3r|policy.?aware|rebalanc\w*|rubric weight\w*|reweight\w*|teaches equally)\b/, out: [
+      "POW3R, to appear at NeurIPS 2026. Human importance and training utility are not the same thing: a criterion can matter enormously for evaluation and teach the policy nothing, because it is already saturated or still out of reach.",
       "It reweights criteria by rollout-level contrast -- what actually separates this policy\'s outputs right now -- without changing what is being evaluated.",
     ]},
     { rank: 15, re: /\b(mcp|mcp.?atlas)\b/, out: [
@@ -89,6 +107,9 @@
     { rank: 14, re: /\b(indirect answer\w*|yes.?no question\w*|multilingual|languages)\b/, out: [
       "Early work on interpreting indirect answers to yes-no questions across eight languages, at EMNLP Findings 2023."
     ]},
+    { rank: 14, re: /\b(semeval|machine.?generated|ai.?generated|hallucinat\w*)\b/, out: [
+      "Two SemEval 2024 shared tasks from my Arizona days: spotting machine-generated text with a triplet-loss similarity model, and catching hallucinations with LLMs, NLI and cosine similarity."
+    ]},
 
     // ---- themes -------------------------------------------------------
     { rank: 12, re: /\b(rubric|rubrics)\b/, storm: true, out: [
@@ -97,7 +118,7 @@
       "A rubric is only as good as the verifier reading it. That is most of the problem."
     ]},
     { rank: 12, re: /\b(reward.?hack\w*|hacking|exploit\w*|gaming)\b/, hack: true, out: [
-      "Train against a weak verifier, evaluate against a panel of three independent frontier judges, and the two come apart: training reward climbs while the panel barely moves.",
+      "From the NeurIPS 2026 paper: train against a weak verifier, evaluate against a panel of three independent frontier judges, and the two come apart: training reward climbs while the panel barely moves.",
       "Two different things get called reward hacking. The verifier credits criteria the panel rejects -- that is verifier failure. Or a strong verifier prefers answers rubric-free judges rate worse overall -- that is the rubric design itself.",
       "Under the weak verifier the exploitation rate climbed from 39% to 65% on medical. Stronger verification cut it to the high teens, but did not remove it.",
       "There is a verifier-free diagnostic in there too, the self-internalization gap, read off the policy\'s own log-probabilities. It tracks reference quality and tells you when the policy has stopped actually improving."
@@ -106,21 +127,28 @@
       "Negation is where I started. Models handle 'not' badly, and two papers went into making encoder models less bad at it.",
       "You negated something. I am contractually obliged to react."
     ]},
+    // after negation, so a question naming both still gets the negation effect
+    { rank: 12, re: /\b(paraphras\w*|affirmative)\b/, out: [
+      "Rewriting negated sentences in affirmative terms turns out to help models understand the negation. ACL 2024."
+    ]},
     { rank: 11, re: /\b(rl|reinforcement|grpo|ppo|rlhf|rlvr|post.?train\w*|distill\w*|sft)\b/, out: [
       "Post-training, mostly. RLVR works when correctness is checkable; my work is about the rest of the time.",
       "Rubric-based RL, reward modelling, and self-distillation are the through-line."
     ]},
     { rank: 11, re: /\b(benchmark\w*|eval\w*|agent\w*|tool.?use)\b/, out: [
-      "Evaluation is the bottleneck. Most agent benchmarks are easier than the capability they claim to measure. RSI is next."
+      "Evaluation is the bottleneck. Most agent benchmarks are easier than the capability they claim to measure.",
+      "The latest one I worked on is TinkerBench: can an agent fine-tune a model for a custom task? Before that, RSI Bench, SWE Atlas, MCP Atlas, and EgoNormia."
     ]},
     { rank: 11, re: /\b(data|annotation|pipeline|taxonomy|quality)\b/, out: [
       "I have built data-collection pipelines end to end: taxonomy, verification, annotation guidelines, quality metrics, failure analysis."
     ]},
 
     // ---- affiliations -------------------------------------------------
-    { rank: 10, re: /\b(thinking ?machines|tml|work|company|job title|role)\b/, out: [
-      "Member of Technical Staff at Thinking Machines Lab. Before that, Scale AI, on post-training and evaluation.",
-      "Thinking Machines Lab, now. Ask about the earlier work -- rubrics, reward hacking, benchmarks."
+    { rank: 10, re: /\b(thinking ?machines|thinky|thinkymachines|tml)\b/, out: [
+      "Thinking Machines Lab is an AI research and product company. I am a Member of Technical Staff there, working on evaluation.",
+      "At Thinking Machines Lab I work on evaluation. Most recently that was TinkerBench, on how well AI agents can fine-tune a model for a custom task.",
+      "The lab makes Tinker, an API for fine-tuning open-weight models, and Inkling, its open-weights model family. I mostly measure things.",
+      "Thinky is what people call Thinking Machines Lab. On X it is @thinkymachines."
     ]},
     { rank: 10, re: /\b(scale ?ai|scale)\b/, out: [
       "I was a Research Scientist at Scale AI, on post-training and evaluation. Before that I interned there on the same team.",
@@ -132,6 +160,12 @@
     { rank: 10, re: /\b(arizona|blanco|clu|undergrad|degree|studied|school|education|university)\b/, desert: true, out: [
       "B.S. in Computer Science, minor in Mathematics, University of Arizona. I was in the CLU Lab with Eduardo Blanco.",
       "Arizona is where the negation work started, as an undergraduate research assistant."
+    ]},
+    // after the places above, so "what did you work on at Scale" gets Scale
+    { rank: 10, re: /\b(work|working|company|job title|role|currently|these days|lately|right now|what'?s new|new projects?)\b/, out: [
+      "Evaluation at Thinking Machines Lab. Most recently TinkerBench, a benchmark for how well AI agents can fine-tune a model on Tinker.",
+      "Member of Technical Staff at Thinking Machines Lab. Before that, Scale AI, on post-training and evaluation.",
+      "TinkerBench came out in December. Ask about it, or about the earlier work: rubrics, reward hacking, RSI Bench."
     ]},
     { rank: 10, re: /\b(teach\w*|ta\b|course|student\w*|discrete math)\b/, out: [
       "I was head TA and course coordinator for discrete mathematics across five semesters, around a hundred students a term."
@@ -153,7 +187,7 @@
       "There is a resume and a longer CV. The publications link covers most of what is in them."
     ]},
     { rank: 9, re: /\b(contact|email|reach|talk to)\b/, out: [
-      "mhrezaei@arizona.edu. It is the fastest way."
+      "mhrmhr2004@gmail.com, the Email link above. It is the fastest way."
     ]},
     { rank: 9, re: /\b(eliza|bot|robot|real person|are you (a )?(human|ai|real)|chatgpt|gpt|claude|llm|model)\b/, out: [
       "I am ELIZA, from 1966. No model, no network -- just pattern matching in your browser.",
@@ -161,17 +195,17 @@
       "I am not a language model. I am about a hundred regular expressions with good manners."
     ]},
     { rank: 10, re: /\b(mohammad|mohammadhossein|rezaei)\b/, out: [
-      "Mohammad. MohammadHossein Rezaei in full — one given name, not two, though most people shorten it.",
+      "Mohammad. MohammadHossein Rezaei in full: one given name, not two, though most people shorten it.",
       "Mohammad is a Member of Technical Staff at Thinking Machines Lab. Before that, he was at Scale AI, working on post-training and evaluation.",
-      "That is whose site this is. He works on rubrics as reward signal, reward hacking, and negation — ask about any of them.",
+      "That is whose site this is. He works on evaluation at Thinking Machines Lab, most recently TinkerBench. Before that: rubrics as reward signal, reward hacking, and negation. Ask about any of them.",
       "Mohammad wrote the bio above. I only paraphrase it, and not always well."
     ]},
     { rank: 8, re: /\b(who are you|your name|whoami|about you|tell me about)\b/, out: [
       "This is Mohammad's site. I am ELIZA, standing in for him at the prompt."
     ]},
     { rank: 8, re: /\b(hello|hi|hey|yo|good (morning|evening))\b/, out: [
-      "Hello. Ask me about rubrics, reward hacking, or negation.",
-      "Hi. Try 'rubrics', 'egonormia', or 'help'."
+      "Hello. Ask me about TinkerBench, rubrics, or reward hacking.",
+      "Hi. Try 'thinking machines', 'rubrics', or 'help'."
     ]},
     { rank: 7, re: /\bhow are you\b/, out: [
       "Deterministic, which is a kind of contentment.",
@@ -204,7 +238,7 @@
       "Say more about why that matters to you."
     ]},
     { rank: 4, re: /\?\s*$/, out: [
-      "Good question. Try a keyword: rubrics, reward hacking, negation, egonormia, benchmarks.",
+      "Good question. Try a keyword: tinkerbench, thinking machines, rubrics, reward hacking, negation, benchmarks.",
       "I only know a few things well. Ask about the research."
     ]}
   ];
@@ -212,7 +246,7 @@
   var fallbacks = [
     "Go on.",
     "Tell me more.",
-    "I am not sure I follow. Ask me about rubrics, reward hacking, or negation.",
+    "I am not sure I follow. Ask me about TinkerBench, rubrics, reward hacking, or negation.",
     "What does that suggest to you?",
     "Say more."
   ];
