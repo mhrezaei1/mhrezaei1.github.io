@@ -47,10 +47,11 @@
   var rules = [
     // ---- specific work ------------------------------------------------
     { rank: 16, re: /\b(tinker ?bench\w*|harbor|pareto\w*|artificial analysis)\b/, out: [
-      "TinkerBench, released by Thinking Machines Lab in December 2026. It measures how well an AI agent can fine-tune a model for a custom task, end to end, on Tinker. I worked on it.",
-      "Each task gives the agent a use case, raw data, and 250 dollars of Tinker credits. It picks an open-weight model, builds its own training data and eval, trains, and submits a checkpoint, which is graded on a hidden test set for performance and cost.",
-      "The score is Pareto lift: how far the fine-tuned model pushes past the performance and cost of the models it started from. There is no internet during a run, so agents tested months apart are on equal footing.",
-      "The best agents improve a model on its task by about 30%, and the result runs at about 1% of a frontier model's inference cost. Ten of the twenty tasks are public, on Harbor Hub and Hugging Face."
+      "I worked on TinkerBench at Thinking Machines Lab. Can an agent take raw data and fine-tune a useful model on its own?",
+      "Each task is a use case, some raw data, and a fixed Tinker budget. The agent picks a model, builds training data and an eval, trains, and hands in a checkpoint.",
+      "A hidden test set grades the checkpoint on quality and cost. The score is how far it beats the models it started from on both.",
+      "On average, the best agents make a model about 30% better at its task. The result runs at about 1% of a frontier model's inference cost, also on average.",
+      "Runs have no internet. Ten of the twenty tasks are public, on Harbor Hub and Hugging Face."
     ]},
     { rank: 15, re: /\b(tinker|tinker cookbook)\b/, out: [
       "Tinker is Thinking Machines Lab's API for fine-tuning open-weight models. You control the algorithm and the data; it handles the distributed training.",
@@ -58,7 +59,7 @@
     ]},
     { rank: 14, re: /\b(inkling\w*)\b/, out: [
       "Inkling is Thinking Machines Lab's family of open-weights models. The first one came out in July 2026, trained from scratch, with the full weights released.",
-      "Inkling is meant to be a good base to make your own, and you can fine-tune it on Tinker. Ask about TinkerBench for what happens when an agent does the fine-tuning."
+      "Inkling is meant as a base to make your own, and you can fine-tune it on Tinker. Ask about TinkerBench for when an agent does the fine-tuning."
     ]},
     { rank: 13, re: /\b(fine.?tun\w*|finetun\w*)\b/, out: [
       "Fine-tuning used to need an ML engineer. TinkerBench asks how well an AI agent can do it instead, on Tinker.",
@@ -79,7 +80,7 @@
       "Four open models, finance and legal, checked against thirteen held-out benchmarks."
     ]},
     { rank: 15, re: /\b(pow3r|policy.?aware|rebalanc\w*|rubric weight\w*|reweight\w*|teaches equally)\b/, out: [
-      "POW3R, to appear at NeurIPS 2026. Human importance and training utility are not the same thing: a criterion can matter enormously for evaluation and teach the policy nothing, because it is already saturated or still out of reach.",
+      "POW3R, NeurIPS 2026. Human importance and training utility are not the same thing: a criterion can matter enormously for evaluation and teach the policy nothing, because it is already saturated or still out of reach.",
       "It reweights criteria by rollout-level contrast -- what actually separates this policy\'s outputs right now -- without changing what is being evaluated.",
     ]},
     { rank: 15, re: /\b(mcp|mcp.?atlas)\b/, out: [
@@ -108,7 +109,7 @@
       "Early work on interpreting indirect answers to yes-no questions across eight languages, at EMNLP Findings 2023."
     ]},
     { rank: 14, re: /\b(semeval|machine.?generated|ai.?generated|hallucinat\w*)\b/, out: [
-      "Two SemEval 2024 shared tasks from my Arizona days: spotting machine-generated text with a triplet-loss similarity model, and catching hallucinations with LLMs, NLI and cosine similarity."
+      "Two SemEval 2024 shared tasks from my Arizona days. One spots machine-generated text; the other catches hallucinations."
     ]},
 
     // ---- themes -------------------------------------------------------
@@ -197,7 +198,7 @@
     { rank: 10, re: /\b(mohammad|mohammadhossein|rezaei)\b/, out: [
       "Mohammad. MohammadHossein Rezaei in full: one given name, not two, though most people shorten it.",
       "Mohammad is a Member of Technical Staff at Thinking Machines Lab. Before that, he was at Scale AI, working on post-training and evaluation.",
-      "That is whose site this is. He works on evaluation at Thinking Machines Lab, most recently TinkerBench. Before that: rubrics as reward signal, reward hacking, and negation. Ask about any of them.",
+      "That is whose site this is. He works on evaluation at Thinking Machines Lab, most recently TinkerBench. Before that, rubrics, reward hacking, and negation.",
       "Mohammad wrote the bio above. I only paraphrase it, and not always well."
     ]},
     { rank: 8, re: /\b(who are you|your name|whoami|about you|tell me about)\b/, out: [

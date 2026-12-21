@@ -99,7 +99,7 @@
   });
 
   console.log(
-    "%cyou opened the console. that's the kind of thing i'd do too.\nsay hi: mhrezaei@arizona.edu",
+    "%cyou opened the console. that's the kind of thing i'd do too.\nsay hi: mhrmhr2004@gmail.com",
     "font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace"
   );
 })();
