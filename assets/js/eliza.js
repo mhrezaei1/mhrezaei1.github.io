@@ -49,7 +49,7 @@
     { rank: 16, re: /\b(tinker ?bench\w*|harbor|pareto\w*|artificial analysis)\b/, out: [
       "I worked on TinkerBench at Thinking Machines Lab. Can an agent take raw data and fine-tune a useful model on its own?",
       "Each task is a use case, some raw data, and a fixed Tinker budget. The agent picks a model, builds training data and an eval, trains, and hands in a checkpoint.",
-      "A hidden test set grades the checkpoint on quality and cost. The score is how far it beats the models it started from on both.",
+      "We test the model on unseen examples. Its score measures how much it improves the tradeoff between quality and cost over the starting models.",
       "On average, the best agents make a model about 30% better at its task. The result runs at about 1% of a frontier model's inference cost, also on average.",
       "Runs have no internet. Ten of the twenty tasks are public, on Harbor Hub and Hugging Face."
     ]},
@@ -163,7 +163,7 @@
       "Arizona is where the negation work started, as an undergraduate research assistant."
     ]},
     // after the places above, so "what did you work on at Scale" gets Scale
-    { rank: 10, re: /\b(work|working|company|job title|role|currently|these days|lately|right now|what'?s new|new projects?)\b/, out: [
+    { rank: 10, re: /\b(work|working|company|job title|role|currently|these days|lately|right now|what'?s new|projects?|what do you do)\b/, out: [
       "Evaluation at Thinking Machines Lab. Most recently TinkerBench, a benchmark for how well AI agents can fine-tune a model on Tinker.",
       "Member of Technical Staff at Thinking Machines Lab. Before that, Scale AI, on post-training and evaluation.",
       "TinkerBench came out in December. Ask about it, or about the earlier work: rubrics, reward hacking, RSI Bench."
