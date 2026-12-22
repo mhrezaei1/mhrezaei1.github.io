@@ -48,7 +48,7 @@
 
   var commands = {
     help: function () {
-      line("keywords: rubrics, reward hacking, negation, benchmarks, thinking machines, scale, stanford, arizona", "e");
+      line("keywords: tinkerbench, thinking machines, rubrics, reward hacking, negation, benchmarks, scale, stanford, arizona", "e");
       line("commands: help, whoami, ls, clear, exit", "e");
     },
     whoami: function () { line("guest", "e"); },
@@ -99,7 +99,7 @@
   });
 
   console.log(
-    "%cyou opened the console. that's the kind of thing i'd do too.\nsay hi: mhrezaei@arizona.edu",
+    "%cyou opened the console. that's the kind of thing i'd do too.\nsay hi: mhrmhr2004@gmail.com",
     "font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace"
   );
 })();
