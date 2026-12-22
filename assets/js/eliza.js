@@ -11,9 +11,9 @@
    Pure: this file touches no DOM. It exposes
 
        ELIZA.respond(text) -> { text, storm, negate, desert, ego, hack,
-                                rgsd, onrub }
+                                rgsd, onrub, mhr }
 
-   where the booleans say which page effect the matched rule asks for.        */
+   where the booleans say which page effects the question triggers.        */
 (function (global) {
   "use strict";
 
@@ -40,6 +40,8 @@
       return reflections[bare] || w;
     }).join(" ").replace(/[.?!]+$/, "");
   }
+
+  var thinky = /\b(thinking ?machines|thinky|thinkymachines|tml)\b/;
 
   // rank: higher wins when several keywords match, so specific papers beat
   // general topics. Scripted from the resume: every entry below is something
@@ -145,7 +147,7 @@
     ]},
 
     // ---- affiliations -------------------------------------------------
-    { rank: 10, re: /\b(thinking ?machines|thinky|thinkymachines|tml)\b/, out: [
+    { rank: 10, re: thinky, out: [
       "Thinking Machines Lab is an AI research and product company. I am a Member of Technical Staff there, working on evaluation.",
       "At Thinking Machines Lab I work on evaluation. Most recently that was TinkerBench, on how well AI agents can fine-tune a model for a custom task.",
       "The lab makes Tinker, an API for fine-tuning open-weight models, and Inkling, its open-weights model family. I mostly measure things.",
@@ -269,7 +271,7 @@
       var m = t.match(rules[i].re);
       if (m && (!best || rules[i].rank > best.rank)) { best = rules[i]; bestMatch = m; }
     }
-    if (!best) return { text: pick(fallbacks, "_fb"), negate: false, storm: false, desert: false, ego: false, hack: false, rgsd: false, onrub: false };
+    if (!best) return { text: pick(fallbacks, "_fb"), negate: false, storm: false, desert: false, ego: false, hack: false, rgsd: false, onrub: false, mhr: false };
 
     var out = pick(best.out, String(best.rank) + best.re.source);
     return {
@@ -282,7 +284,9 @@
       ego:    !!best.ego,
       hack:   !!best.hack,
       rgsd:   !!best.rgsd,
-      onrub:  !!best.onrub
+      onrub:  !!best.onrub,
+      // Other questions also get TinkerBench answers. Only an explicit mention counts.
+      mhr:    thinky.test(t) || /\btinker( ?bench\w*)?\b/.test(t)
     };
   }
 

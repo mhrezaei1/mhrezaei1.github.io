@@ -40,10 +40,9 @@ generator (it sets the short venue and sort year), then rerun the script.
 
 ## The chatbot
 
-`ELIZA.respond(text)` returns a reply plus flags saying which page effect the
-matched rule wants:
+`ELIZA.respond(text)` returns a reply plus flags for the page effects:
 
-    { text, storm, negate, desert, ego, hack, rgsd, onrub }
+    { text, storm, negate, desert, ego, hack, rgsd, onrub, mhr }
 
 `terminal.js` prints the reply and calls `EGGS[flag]()` for whichever fired.
 Rules are ranked; the highest-ranked match wins, which is how "online rubrics"
@@ -61,7 +60,10 @@ Effects, and what triggers them:
 | RGSD             | token-level teacher → student                     |
 | online rubrics   | criteria read off pairwise comparisons            |
 
-Plus a scorecard on the photo, and a console greeting.
+Naming TinkerBench, Tinker or Thinking Machines (including Thinky and TML)
+in the question draws MHR over the photo for three seconds. Hovering over the
+photo also reveals it. A click or tap opens the scorecard. Click outside it
+or press Escape to close it. There's also a greeting in the console.
 
 The bio negation is tuned to the sentences currently in `index.html`. After
 rewriting that copy, ask the page about negation and check the inserted words
