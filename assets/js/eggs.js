@@ -9,7 +9,8 @@
      ego()     Stanford         norm inference over an egocentric scene
      hack()    reward hacking   proxy vs reference reward curves
      rgsd()    RGSD             token-level teacher -> student
-     onrub()   online rubrics   criteria read off pairwise comparisons        */
+     onrub()   online rubrics   criteria read off pairwise comparisons
+     mhr()     Tinker, Thinky   initials drawn over the portrait             */
 (function (global) {
   "use strict";
 
@@ -744,6 +745,13 @@
   }
 
 
+  var mhrTimer;
+  function mhr() {
+    clearTimeout(mhrTimer);
+    page.classList.add("show-mhr");
+    mhrTimer = setTimeout(function () { page.classList.remove("show-mhr"); }, 3000);
+  }
+
   var panel = document.getElementById("rubric"),
       scoreEl = document.getElementById("score"),
       verdict = document.getElementById("verdict"),
@@ -774,7 +782,10 @@
     // replaces the photo with a fresh node. A listener bound to the element
     // itself would be destroyed the first time anyone asks about negation.
     document.addEventListener("click", function (e) {
-      if (!e.target.classList || !e.target.classList.contains("photo")) return;
+      if (!e.target.classList || !e.target.classList.contains("photo")) {
+        if (!panel.contains(e.target)) panel.classList.remove("on");
+        return;
+      }
       panel.classList.add("on");
       track("egg-scorecard");
       rubricMet("found");
@@ -804,6 +815,7 @@
     ego: egoNormia,
     hack: rewardHack,
     rgsd: distil,
-    onrub: elicit
+    onrub: elicit,
+    mhr: mhr
   };
 })(window);

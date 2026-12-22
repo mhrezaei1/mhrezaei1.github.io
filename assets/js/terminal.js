@@ -16,6 +16,7 @@
     d.textContent = text;
     log.appendChild(d);
     log.scrollTop = log.scrollHeight;
+    return d;
   }
 
   // Each exchange dims the page a little further, to a floor -- it never
@@ -59,6 +60,7 @@
       turns = 0;
       page.style.opacity = "";
       page.style.transform = "";
+      page.classList.remove("show-mhr");
       showHint(!input.value);
     },
     exit: function () { commands.clear(); }
@@ -75,7 +77,7 @@
     input.value = "";
     begin();
     recede();
-    line(text, "u");
+    var question = line(text, "u");
     EGGS.rubricMet("talk");
 
     var cmd = text.toLowerCase().replace(/[^a-z]/g, "");
@@ -83,9 +85,10 @@
 
     // A beat before replying -- instant answers read as a lookup table.
     setTimeout(function () {
+      if (!question.isConnected) return;
       var r = ELIZA.respond(text);
       line(r.text, "e");
-      ["negate", "storm", "desert", "ego", "hack", "rgsd", "onrub"]
+      ["negate", "storm", "desert", "ego", "hack", "rgsd", "onrub", "mhr"]
         .forEach(function (k) { if (r[k]) EGGS[k](); });
     }, 260);
   });
